@@ -1,0 +1,172 @@
+/* ============================================================
+   InstaWrapped 2026 — Motion & Micro-Interactions
+   ============================================================ */
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-16px) translateX(10px); }
+}
+
+@keyframes orbDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(35px, -25px) scale(1.06); }
+  66% { transform: translate(-25px, 30px) scale(0.95); }
+}
+
+@keyframes spinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes slideEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideEnterLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-28px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes slideEnterRight {
+  0% {
+    opacity: 0;
+    transform: translateX(28px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes viewFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popUp {
+  0% { opacity: 0; transform: translateY(16px) scale(0.92); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toastIn {
+  0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Applied animations */
+.orb-1 { animation: orbDrift 18s ease-in-out infinite; }
+.orb-2 { animation: orbDrift 22s ease-in-out infinite reverse; }
+.orb-3 { animation: orbDrift 20s ease-in-out infinite 2s; }
+.orb-4 { animation: orbDrift 25s ease-in-out infinite 4s; }
+
+.float-1 { animation: floatSlow 5.5s ease-in-out infinite; }
+.float-2 { animation: floatSlow 6.8s ease-in-out infinite 0.9s; }
+.float-3 { animation: floatSlow 6.1s ease-in-out infinite 1.8s; }
+
+.view.active {
+  animation: viewFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.preview-front.swap {
+  animation: slideEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ring-1 { animation: spinCW 2.2s linear infinite; }
+.ring-2 { animation: spinCCW 1.7s linear infinite; }
+.ring-3 { animation: spinCW 3.1s linear infinite; }
+.processing-logo { animation: pulseGlow 1.9s ease-in-out infinite; }
+
+.story-card.enter-next {
+  animation: slideEnterRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.story-card.enter-prev {
+  animation: slideEnterLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.story-card .anim-pop {
+  animation: popUp 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.story-card .anim-d1 { animation-delay: 0.08s; }
+.story-card .anim-d2 { animation-delay: 0.16s; }
+.story-card .anim-d3 { animation-delay: 0.24s; }
+.story-card .anim-d4 { animation-delay: 0.32s; }
+.story-card .anim-d5 { animation-delay: 0.4s; }
+
+.toast {
+  animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Export mode: freeze animations so html2canvas captures crisp final state */
+.export-mode,
+.export-mode * {
+  animation: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* html2canvas fallback for gradient-clipped text */
+.export-mode .intro-year-giant {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: var(--lime) !important;
+}
+
+/* Keep glassmorphic badges crisp when exported without backdrop-filter */
+.export-mode .card-kicker,
+.export-mode .note-chip,
+.export-mode .reason-chip,
+.export-mode .rank-item:not(.rank-1),
+.export-mode .final-row,
+.export-mode .chart-wrap,
+.export-mode .hero-count-pill {
+  background: rgba(8, 8, 16, 0.44) !important;
+}
+
+.export-mode .geo-ring {
+  opacity: 0.45 !important;
+}
+
+.export-mode .geo-blob {
+  opacity: 0.25 !important;
+}
+
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .orb, .floating-stat, .processing-logo, .ring {
+    animation: none !important;
+  }
+}
